@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Pooja ❤️</title>
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#1a0f2e;
+      --card:#ffffff12; --stroke:#ffffff22;
+      --txt:#fff; --muted:#ffffffcc;
+      --pink:#ff2d8d; --violet:#7c4dff;
+    }
+    *{box-sizing:border-box}
+
+    /* ✅ FIX: allow vertical scroll on mobile */
+    body{
+      margin:0; min-height:100vh; color:var(--txt);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, #ff2d8d33, transparent 60%),
+        radial-gradient(1000px 700px at 80% 30%, #7c4dff33, transparent 60%),
+        linear-gradient(160deg,var(--bg1),var(--bg2));
+      display:flex; align-items:flex-start; justify-content:center;
+      overflow-x:hidden;   /* keep side overflow hidden */
+      overflow-y:auto;     /* ✅ enable vertical scroll */
+      padding:18px;
+    }
+
+    .wrap{width:min(980px,100%); padding-bottom:22px;}
+    .card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:22px;
+      padding:18px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px #00000066;
+    }
+    header{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:12px; flex-wrap:wrap; margin-bottom:12px;
+    }
+    h1{margin:0; font-size:clamp(22px,3.2vw,34px)}
+    .sub{margin:6px 0 0; color:var(--muted); line-height:1.35}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid #ffffff33;
+      padding:8px 12px; border-radius:999px;
+      background:#00000022;
+      font-size:13px;
+      user-select:none;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+      align-items:start;
+    }
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    .panel{
+      background:#00000022;
+      border:1px solid #ffffff1f;
+      border-radius:18px;
+      padding:14px;
+    }
+
+    /* Stage */
+    .stage{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      background:
+        radial-gradient(900px 400px at 30% 30%, #ff2d8d22, transparent 55%),
+        radial-gradient(700px 400px at 70% 40%, #7c4dff22, transparent 55%),
+        linear-gradient(180deg,#00000022,#00000033);
+      border:1px solid #ffffff1f;
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+
+      /* ✅ avoid weird heights on Android */
+      min-height: 360px;
+    }
+    @media (max-width:520px){
+      .stage{min-height: 320px;}
+    }
+
+    .screen{
+      width:min(560px,100%);
+      padding:16px;
+      background:#0000002c;
+      border:1px solid #ffffff22;
+      border-radius:18px;
+    }
+    .screen h2{margin:0 0 10px; font-size:22px}
+    .screen p{margin:0; color:var(--muted); line-height:1.5}
+    .hint{font-size:12px; opacity:.78; margin-top:10px}
+
+    .row{
+      display:flex; gap:10px;
+      justify-content:center; flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .btn{
+      cursor:pointer;
+      border:none;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:800;
+      color:white;
+      background: linear-gradient(135deg,var(--pink),var(--violet));
+      box-shadow:0 10px 25px #00000055;
+      transition: transform .08s ease;
+      user-select:none;
+    }
+    .btn:active{transform:scale(.98)}
+    .btn.secondary{
+      background:#ffffff14;
+      border:1px solid #ffffff2a;
+      box-shadow:none;
+      font-weight:800;
+    }
+
+    .optGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:14px;
+    }
+    @media (max-width:520px){ .optGrid{grid-template-columns:1fr;} }
+
+    .opt{
+      text-align:left;
+      padding:12px 12px;
+      border-radius:16px;
+      background:#ffffff10;
+      border:1px solid #ffffff22;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease;
+    }
+    .opt:active{transform:scale(.99)}
+    .opt b{display:block; margin-bottom:4px}
+    .opt span{opacity:.85; font-size:13px}
+
+    .input{
+      width:100%;
+      margin-top:12px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid #ffffff22;
+      background:#0a0a0a33;
+      color:var(--txt);
+      outline:none;
+    }
+
+    .divider{height:1px; background:#ffffff18; margin:12px 0}
+    .small{font-size:12px; opacity:.8}
+
+    /* Hearts */
+    .heart{
+      position:absolute;
+      width:16px; height:16px;
+      transform: rotate(45deg);
+      background: var(--pink);
+      opacity:.9;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 6px 10px #00000066);
+      pointer-events:none;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:16px; height:16px;
+      border-radius:50%;
+      background: inherit;
+    }
+    .heart:before{left:-8px; top:0}
+    .heart:after{left:0; top:-8px}
+    @keyframes floatUp{
+      from{ transform: translateY(20px) rotate(45deg) scale(.9); opacity:0 }
+      10%{opacity:.95}
+      to{ transform: translateY(-520px) rotate(45deg) scale(1.25); opacity:0 }
+    }
+
+    /* Gallery */
+    .galleryHeader{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .galleryHeader .title{font-weight:800}
+    .gridPics{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    @media (max-width:520px){
+      .gridPics{grid-template-columns: repeat(2, 1fr);}
+    }
+    .pic{
+      width:100%;
+      aspect-ratio: 1 / 1;
+      border-radius:16px;
+      border:1px solid #ffffff22;
+      overflow:hidden;
+      background:#00000033;
+      cursor:pointer;
+    }
+    .pic img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.02);
+      transition: transform .25s ease;
+    }
+    .pic:hover img{transform:scale(1.08)}
+
+    /* Lightbox */
+    .lightboxBack{
+      position:fixed; inset:0; display:none;
+      background:#000000aa;
+      align-items:center; justify-content:center;
+      padding:18px;
+      z-index:1000;
+    }
+    .lightbox{
+      width:min(960px,100%);
+      background:#0c0f1c;
+      border:1px solid #ffffff22;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 30px 100px #000000aa;
+    }
+    .lightboxTop{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 12px;
+      border-bottom:1px solid #ffffff18;
+    }
+    .lightboxTop .cap{font-size:13px; opacity:.85}
+    .lightboxImg{
+      width:100%;
+      max-height:78vh;
+      display:block;
+      object-fit:contain;
+      background:#000;
+    }
+
+    /* No button dodge zone */
+    .dodgeArea{position:relative; height:70px; margin-top:14px}
+    .btnNo{
+      position:absolute;
+      left: 55%;
+      top: 8px;
+      background:#ffffff14;
+      border:1px solid #ffffff2a;
+      box-shadow:none;
+      font-weight:800;
+    }
+
+    /* Surprise lock panel on right side before reveal */
+    .lockedBox{
+      padding:16px;
+      border-radius:18px;
+      border:1px dashed #ffffff33;
+      background:#00000022;
+      text-align:center;
+    }
+    .lockedBox h3{margin:0 0 8px}
+    .lockedBox p{margin:0; color:var(--muted); line-height:1.45}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div>
+          <h1>For Pooja ❤️</h1>
+          <p class="sub">From <b>Tanmoy</b> (your <b>Baby</b>) — open the surprise and explore our moments ✨</p>
+        </div>
+        <div class="pill" id="statusPill">🔒 Tap “Open Surprise”</div>
+      </header>
+
+      <div class="grid">
+        <!-- LEFT: Questions -->
+        <div class="panel">
+          <div class="stage" id="stage">
+
+            <!-- Screen 1 -->
+            <div class="screen" id="s1">
+              <h2>Hey Pooja… 💖</h2>
+              <p>I made a little Valentine corner for you.<br>But first… can I ask you something?</p>
+              <div class="row">
+                <button class="btn" id="btnOpen">Open Surprise ✨</button>
+              </div>
+              <div class="hint">Music starts after you tap (phones block autoplay until a tap).</div>
+            </div>
+
+            <!-- Screen 2 -->
+            <div class="screen" id="s2" style="display:none">
+              <h2>First question 😌</h2>
+              <p>Pooja, will you be my Valentine? 💘</p>
+              <div class="row">
+                <button class="btn" id="btnYes">Yes 😍</button>
+              </div>
+              <div class="dodgeArea" id="dodgeArea">
+                <button class="btn btnNo" id="btnNo">No 🙈</button>
+              </div>
+              <div class="hint">Try catching “No” 😄</div>
+            </div>
+
+            <!-- Screen 3 -->
+            <div class="screen" id="s3" style="display:none">
+              <h2>Second question 💞</h2>
+              <p>What do you call me most? 😉</p>
+
+              <div class="optGrid">
+                <div class="opt" data-next="wrong">
+                  <b>Tanmoy</b><span>Hmm… not the one 😄</span>
+                </div>
+                <div class="opt" data-next="right">
+                  <b>Baby</b><span>Yes… that’s me ❤️</span>
+                </div>
+              </div>
+
+              <div class="hint">Choose the cutest one 😌</div>
+            </div>
+
+            <!-- Screen 4 -->
+            <div class="screen" id="s4" style="display:none">
+              <h2>Third question ✨</h2>
+              <p>Pick our perfect vibe tonight:</p>
+
+              <div class="optGrid">
+                <div class="opt" data-next="ok">
+                  <b>Soft romantic</b><span>Music + cuddles vibe 💗</span>
+                </div>
+                <div class="opt" data-next="ok">
+                  <b>Filmy romance</b><span>Bollywood main character energy 🎬</span>
+                </div>
+                <div class="opt" data-next="ok">
+                  <b>Quiet and cozy</b><span>Just us, no noise ☕</span>
+                </div>
+                <div class="opt" data-next="ok">
+                  <b>All of the above</b><span>Best answer 😍</span>
+                </div>
+              </div>
+
+              <div class="hint">Any answer is correct… because it’s you 💞</div>
+            </div>
+
+            <!-- Screen 5 -->
+            <div class="screen" id="s5" style="display:none">
+              <h2>Final question 🔐</h2>
+              <p>Type our secret word to unlock the surprise photos:</p>
+              <input class="input" id="secret" placeholder='Type: pooja' autocomplete="off" />
+              <div class="row">
+                <button class="btn" id="btnUnlock">Unlock 💝</button>
+              </div>
+              <div class="hint">Hint: it’s your name 😉 (case doesn’t matter)</div>
+            </div>
+
+            <!-- Screen 6 (Final) -->
+            <div class="screen" id="s6" style="display:none">
+              <h2>Yayyy! 💞</h2>
+              <p id="loveMsg">
+                Pooja ❤️<br><br>
+                You’re my favorite person, my peace, my smile.<br>
+                Thank you for being you.<br><br>
+                — Love, Tanmoy (Baby)
+              </p>
+
+              <div class="row">
+                <button class="btn secondary" id="btnHearts">Send Hearts ✨</button>
+                <button class="btn secondary" id="btnPause">Pause Music ⏸️</button>
+              </div>
+
+              <div class="divider"></div>
+              <p class="small">Now look at the right side… your surprise is unlocked 📸</p>
+            </div>
+
+          </div>
+
+          <audio id="bgm" preload="auto" loop>
+            <source src="music.mp3" type="audio/mpeg" />
+          </audio>
+        </div>
+
+        <!-- RIGHT: Gallery (locked until unlock) -->
+        <div class="panel">
+          <div id="lockedPanel" class="lockedBox">
+            <h3>Surprise Locked 🔒</h3>
+            <p>
+              Answer the questions first…<br>
+              then our togetherness photos will appear here 💖
+            </p>
+          </div>
+
+          <div id="galleryPanel" style="display:none">
+            <div class="galleryHeader">
+              <div class="title">Our Togetherness 📸</div>
+              <div class="small" id="picCount"></div>
+            </div>
+            <div class="gridPics" id="gridPics"></div>
+            <div class="divider"></div>
+            <div class="small">Tap any photo to view big ✨</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightboxBack" id="lightboxBack" aria-modal="true" role="dialog">
+    <div class="lightbox">
+      <div class="lightboxTop">
+        <div class="cap" id="lightboxCap">Our moment ❤️</div>
+        <button class="btn secondary" id="btnCloseLb">Close</button>
+      </div>
+      <img class="lightboxImg" id="lightboxImg" alt="photo" />
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const stage = $("stage");
+  const statusPill = $("statusPill");
+
+  const screens = {
+    s1: $("s1"), s2: $("s2"), s3: $("s3"),
+    s4: $("s4"), s5: $("s5"), s6: $("s6")
+  };
+
+  const bgm = $("bgm");
+  const lockedPanel = $("lockedPanel");
+  const galleryPanel = $("galleryPanel");
+  const gridPics = $("gridPics");
+  const picCount = $("picCount");
+
+  // Lightbox
+  const lightboxBack = $("lightboxBack");
+  const lightboxImg = $("lightboxImg");
+  const lightboxCap = $("lightboxCap");
+
+  // Gallery config (your existing order)
+  const photos = [
+    {src:"photos/1.jpg", cap:"Us ❤️"},
+    {src:"photos/2.jpg", cap:"My favorite memory 💖"},
+    {src:"photos/3.jpg", cap:"Togetherness ✨"},
+    {src:"photos/4.jpg", cap:"You + Me = Home 🏡"},
+    {src:"photos/5.jpg", cap:"Pooja & Baby 😄"},
+    {src:"photos/6.jpg", cap:"Always and forever 💞"}
+  ];
+
+  function setStatus(text){ statusPill.textContent = text; }
+  function show(el){ el.style.display = ""; }
+  function hide(el){ el.style.display = "none"; }
+  function goTo(key){
+    Object.values(screens).forEach(hide);
+    show(screens[key]);
+  }
+
+  function burstHearts(count = 22){
+    for(let i=0;i<count;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = Math.random() * 100;
+      const size = 10 + Math.random()*20;
+      const dur  = 2.0 + Math.random()*2.4;
+      const delay= Math.random()*0.18;
+      const colors = ["#ff2d8d","#ff4d6d","#ff6fb1","#7c4dff","#ff3d9a"];
+      h.style.left = left + "%";
+      h.style.bottom = (-10 - Math.random()*30) + "px";
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      h.style.animationDuration = dur + "s";
+      h.style.animationDelay = delay + "s";
+      h.style.background = colors[Math.floor(Math.random()*colors.length)];
+      stage.appendChild(h);
+      setTimeout(()=>h.remove(), (dur+delay)*1000 + 80);
+    }
+  }
+
+  async function startMusic(){
+    try{
+      bgm.volume = 0.7;
+      await bgm.play();
+      $("btnPause").textContent = "Pause Music ⏸️";
+    }catch(e){
+      // if autoplay blocked, user can tap again later
+      if ($("btnPause")) $("btnPause").textContent = "Play Music ▶️";
+    }
+  }
+
+  // Playful "No" dodging
+  const btnNo = $("btnNo");
+  const dodgeArea = $("dodgeArea");
+  function moveNoButton(){
+    const area = dodgeArea.getBoundingClientRect();
+    const btn = btnNo.getBoundingClientRect();
+    const maxX = Math.max(0, area.width - btn.width);
+    const maxY = Math.max(0, area.height - btn.height);
+    btnNo.style.left = (Math.random() * maxX) + "px";
+    btnNo.style.top  = (Math.random() * maxY) + "px";
+  }
+
+  // Gallery render ONLY when unlocked (real surprise)
+  function renderGallery(){
+    gridPics.innerHTML = "";
+    picCount.textContent = photos.length + " photos";
+
+    photos.forEach((p) => {
+      const div = document.createElement("div");
+      div.className = "pic";
+      div.title = "Tap to view";
+
+      const img = document.createElement("img");
+      img.alt = p.cap || "Photo";
+      img.src = p.src;
+
+      img.onerror = () => console.error("Image not found:", p.src);
+
+      div.appendChild(img);
+      div.addEventListener("click", () => {
+        lightboxImg.src = p.src;
+        lightboxCap.textContent = p.cap || "Our moment ❤️";
+        lightboxBack.style.display = "flex";
+      });
+
+      gridPics.appendChild(div);
+    });
+  }
+
+  function unlockSurprise(){
+    hide(lockedPanel);
+    show(galleryPanel);
+    renderGallery();
+  }
+
+  // Events
+  $("btnOpen").addEventListener("click", async () => {
+    setStatus("🎵 Music on — question time!");
+    await startMusic();
+    goTo("s2");
+    burstHearts(16);
+    moveNoButton();
+  });
+
+  $("btnYes").addEventListener("click", () => {
+    setStatus("✅ Valentine accepted 😍");
+    goTo("s3");
+    burstHearts(18);
+  });
+
+  btnNo.addEventListener("mouseenter", moveNoButton);
+  btnNo.addEventListener("click", moveNoButton);
+  btnNo.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+
+  // Options navigation
+  document.querySelectorAll(".opt").forEach(opt => {
+    opt.addEventListener("click", () => {
+      const next = opt.getAttribute("data-next");
+      if (next === "wrong"){
+        burstHearts(6);
+        // stay on s3, playful feedback
+        setStatus("😄 Try again, Baby…");
+        return;
+      }
+      if (screens.s4.style.display !== "none") {
+        // already on s4
+      }
+      // Move sequence: s3 -> s4 -> s5
+      if (screens.s3.style.display !== "none") goTo("s4");
+      else if (screens.s4.style.display !== "none") goTo("s5");
+    });
+  });
+
+  $("btnUnlock").addEventListener("click", () => {
+    const val = ($("secret").value || "").trim().toLowerCase();
+    if (val !== "pooja"){
+      setStatus("❌ Wrong secret… try again 😄");
+      burstHearts(6);
+      return;
+    }
+    setStatus("🔓 Unlocked 💖");
+    unlockSurprise();
+    goTo("s6");
+    burstHearts(30);
+  });
+
+  $("btnHearts").addEventListener("click", () => burstHearts(28));
+
+  $("btnPause").addEventListener("click", async () => {
+    if (bgm.paused){
+      await startMusic();
+      setStatus("🎵 Music playing");
+    } else {
+      bgm.pause();
+      $("btnPause").textContent = "Play Music ▶️";
+      setStatus("⏸️ Music paused");
+    }
+  });
+
+  $("btnCloseLb").addEventListener("click", () => lightboxBack.style.display = "none");
+  lightboxBack.addEventListener("click", (e) => { if(e.target === lightboxBack) lightboxBack.style.display = "none"; });
+
+  // Init
+  setStatus("🔒 Tap “Open Surprise”");
+  goTo("s1");
+})();
+</script>
+</body>
+</html>
